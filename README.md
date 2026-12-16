@@ -74,3 +74,25 @@ Efficient-Page-Replacement-Simulator/
 ├── script.js                # Frontend logic + API calls + animation
 ├── style.css                # Styling
 └── README.md
+```
+
+---
+
+## 5. Run locally
+
+1. Clone or download the repository and open its root folder.
+2. In a terminal, install dependencies and start the backend:
+
+```bash
+cd backend
+npm ci
+npm start
+```
+
+3. Leave that terminal running. Open the root `index.html` with Live Server. The frontend sends simulation requests to `http://localhost:3000`.
+
+### Quick smoke test
+
+Select **FIFO**, set **Frames** to `2`, and enter `1,2,1,3,1` as the reference string. Click **Run Simulation**. The final totals should be **1 hit, 4 misses, and a 20% hit ratio**.
+
+If the frontend cannot reach the API, check that the backend terminal says `Server started on port 3000`.
