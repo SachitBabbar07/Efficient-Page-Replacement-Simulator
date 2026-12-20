@@ -96,3 +96,15 @@ npm start
 Select **FIFO**, set **Frames** to `2`, and enter `1,2,1,3,1` as the reference string. Click **Run Simulation**. The final totals should be **1 hit, 4 misses, and a 20% hit ratio**.
 
 If the frontend cannot reach the API, check that the backend terminal says `Server started on port 3000`.
+
+### Compare all three algorithms
+
+Keep **Frames** at `2` and use `1,2,1,3,1,2,3` as the reference string. Run the same input once per algorithm. Compare the final totals:
+
+| Algorithm | Hits | Misses | Hit ratio |
+| --- | ---: | ---: | ---: |
+| FIFO | 1 | 6 | 14.3% |
+| LRU | 2 | 5 | 28.6% |
+| Optimal | 3 | 4 | 42.9% |
+
+At the first request for page `3`, FIFO evicts `1` because it entered first. LRU evicts `2` because `1` was just used. Optimal also evicts `2` here because `1` is needed again sooner.
