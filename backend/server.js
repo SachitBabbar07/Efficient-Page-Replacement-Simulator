@@ -154,19 +154,36 @@ function simulateOptimal(refs, framesCount) {
 
 // ----- API route -----
 
+function parseInteger(value) {
+  if (typeof value === "number") return value;
+  if (typeof value === "string" && value.trim() !== "") return Number(value);
+  return NaN;
+}
+
 app.post("/run", (req, res) => {
   try {
-    const { algorithm, frames, refs } = req.body;
+    const { algorithm, frames, refs } = req.body || {};
 
-    if (!algorithm || !Array.isArray(refs) || !frames) {
-      return res.status(400).send("Invalid input");
+    if (typeof algorithm !== "string" || !algorithm.trim()) {
+      return res.status(400).send("An algorithm is required");
     }
 
-    const framesCount = Number(frames);
-    const sequence = refs.map(Number);
+    const framesCount = parseInteger(frames);
+    if (!Number.isSafeInteger(framesCount) || framesCount < 1 || framesCount > 10) {
+      return res.status(400).send("Frames must be an integer from 1 to 10");
+    }
+
+    if (!Array.isArray(refs) || refs.length === 0) {
+      return res.status(400).send("Provide at least one page reference");
+    }
+
+    const sequence = refs.map(parseInteger);
+    if (sequence.some(ref => !Number.isSafeInteger(ref) || ref < 0)) {
+      return res.status(400).send("Page references must be non-negative safe integers");
+    }
 
     let result;
-    const algoLower = String(algorithm).toLowerCase();
+    const algoLower = algorithm.trim().toLowerCase();
 
     if (algoLower === "fifo") {
       result = simulateFIFO(sequence, framesCount);

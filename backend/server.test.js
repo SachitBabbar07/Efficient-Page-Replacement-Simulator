@@ -80,3 +80,27 @@ test("unknown algorithm returns a client error", async () => {
   assert.equal(response.status, 400);
   assert.match(await response.text(), /Unknown algorithm/);
 });
+
+for (const frames of [0, -1, 1.5, 11, null, true, " "]) {
+  test(`invalid frame count ${JSON.stringify(frames)} returns 400`, async () => {
+    const response = await run("fifo", frames, [0, 1]);
+    assert.equal(response.status, 400);
+  });
+}
+
+for (const refs of [[], [-1], [1.5], [null], [true], [" "], ["not a page"], [Number.MAX_SAFE_INTEGER + 1]]) {
+  test(`invalid references ${JSON.stringify(refs)} return 400`, async () => {
+    const response = await run("fifo", 2, refs);
+    assert.equal(response.status, 400);
+  });
+}
+
+test("valid numeric strings and page zero remain supported", async () => {
+  const response = await run("lru", "10", ["0", "1", "0"]);
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.frames, 10);
+  assert.deepEqual(result.sequence, [0, 1, 0]);
+  assert.equal(result.hits, 1);
+  assert.equal(result.misses, 2);
+});
