@@ -4,10 +4,11 @@
   "description": "Backend for Page Replacement Simulator - runs page replacement algorithms",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test server.test.js"
   },
   "engines": {
-    "node": "18.x"
+    "node": "24.x"
   },
   "author": "",
   "license": "MIT",

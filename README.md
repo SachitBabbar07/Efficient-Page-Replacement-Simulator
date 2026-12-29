@@ -43,7 +43,7 @@ The project provides an interactive frontend with animations and a Node.js backe
 
 **Backend**
 
-- Node.js
+- Node.js 24.x (LTS)
 - Express.js
 - CORS
 
@@ -66,10 +66,11 @@ Efficient-Page-Replacement-Simulator/
 │   ├── LRU.cpp
 │   └── Optical.cpp
 ├── backend/
-│   ├── node_modules/        # Installed automatically (not pushed to GitHub)
+│   ├── node_modules/        # Dependencies installed by npm ci
 │   ├── package.json
 │   ├── package-lock.json
-│   └── server.js            # Node.js backend (API + algorithms)
+│   ├── server.js            # Node.js backend (API + algorithms)
+│   └── server.test.js       # Automated API tests
 ├── index.html               # Frontend UI
 ├── script.js                # Frontend logic + API calls + animation
 ├── style.css                # Styling
@@ -79,6 +80,8 @@ Efficient-Page-Replacement-Simulator/
 ---
 
 ## 5. Run locally
+
+Use Node.js 24.x LTS and its bundled npm. Node.js 18 is no longer supported.
 
 1. Clone or download the repository and open its root folder.
 2. In a terminal, install dependencies and start the backend:
@@ -90,6 +93,16 @@ npm start
 ```
 
 3. Leave that terminal running. Open the root `index.html` with Live Server. The frontend sends simulation requests to `http://localhost:3000`.
+
+### Automated backend tests
+
+From `backend/`, with dependencies installed and no other service using port 3000, run:
+
+```bash
+npm test
+```
+
+The tests start and stop their own server and cover all three algorithms and invalid requests.
 
 ### Quick smoke test
 
