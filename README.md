@@ -102,7 +102,7 @@ From `backend/`, with dependencies installed and no other service using port 300
 npm test
 ```
 
-The tests start and stop their own server and cover all three algorithms and invalid requests.
+The API tests start and stop their own server and cover all three algorithms and invalid requests. The frontend tests exercise the Run Simulation click handler with a simulated DOM to verify invalid inputs are rejected before a request is sent.
 
 ### Quick smoke test
 

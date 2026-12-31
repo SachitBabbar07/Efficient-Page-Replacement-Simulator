@@ -132,12 +132,18 @@ function resetUI(){
 // Run button handler
 runBtn.addEventListener('click', async () => {
   const algo = algoSel.value;
-  const frames = parseInt(framesInput.value,10);
+  const frames = Number(framesInput.value);
   const raw = refInput.value.trim();
 
+  if(!Number.isSafeInteger(frames) || frames < 1 || frames > 10){
+    alert('Frames must be an integer from 1 to 10.'); return;
+  }
   if(!raw){ alert('Enter a reference string'); return; }
-  const refs = raw.split(',').map(s => Number(s.trim())).filter(v => !isNaN(v));
-  if(refs.length === 0){ alert('Reference string invalid. Use numbers separated by commas.'); return; }
+  const tokens = raw.split(',').map(s => s.trim());
+  const refs = tokens.map(Number);
+  if(tokens.some(s => s === '') || refs.some(v => !Number.isSafeInteger(v) || v < 0)){
+    alert('Reference string invalid. Use non-negative whole numbers separated by commas.'); return;
+  }
 
   // disable UI while fetching
   runBtn.disabled = true;
